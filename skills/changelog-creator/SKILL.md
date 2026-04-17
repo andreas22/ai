@@ -23,11 +23,14 @@ When adding entries, group them under these exact headings (omit categories with
 - `Fixed`: For any bug fixes.
 - `Security`: In case of vulnerabilities.
 
+If a change doesn't fit cleanly, prefer `Changed`. Ask the user only when the choice materially affects the SemVer bump (e.g., `Removed` vs `Deprecated`).
+
 ## Procedures
 
 ### 1. Initializing a Changelog
-If no `CHANGELOG.md` exists, create one with the following header:
-```markdown
+If no `CHANGELOG.md` exists, create one with the following content:
+
+````markdown
 # Changelog
 
 All notable changes to this project will be documented in this file.
@@ -36,43 +39,38 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+````
 
 ### 2. Adding to "Unreleased"
 
 When a user describes a change they just made:
 
-Find the ## [Unreleased] section.
+1. Find the `## [Unreleased]` section.
+2. Add a bullet under the appropriate category, describing the feature or change without listing individual file names.
+3. Use concise, user-focused language. For example:
+   - "Multi-user authentication pages" instead of "Created pages/sign_up.py, pages/sign_in.py, pages/forgot_password.py"
+   - "Fixed import preview highlighting" instead of listing specific files
+   - "Added per-user database isolation with backward-compatible db_path parameter"
 
-Add a bullet point under the appropriate category, describing the feature or change without listing individual file names.
-
-Use concise language focused on the user-facing impact. For example:
-- ✅ "Multi-user authentication pages" instead of "Created pages/sign_up.py, pages/sign_in.py, pages/forgot_password.py"
-- ✅ "Fixed import preview highlighting" instead of listing specific files
-- ✅ "Added per-user database isolation with backward-compatible db_path parameter"
-
-Use the imperative mood (e.g., "Add logging" instead of "Added logging") or past tense consistently based on the existing file style.
+Use the imperative mood ("Add logging", "Fix crash"). If the existing file clearly uses past tense throughout, match it instead — but do not mix within a single release.
 
 ### 3. Creating a New Release
 
 When the user is ready to release (e.g., "Release version 1.1.0"):
 
-Move everything under ## [Unreleased] into a new version header.
+1. Move everything under `## [Unreleased]` into a new version header formatted as `## [X.Y.Z] - YYYY-MM-DD` (ISO date).
+2. Reset an empty `## [Unreleased]` section at the top.
+3. Update link references at the bottom of the file if the project uses them. The standard format is:
+   ```
+   [Unreleased]: https://github.com/OWNER/REPO/compare/vX.Y.Z...HEAD
+   [X.Y.Z]: https://github.com/OWNER/REPO/compare/vA.B.C...vX.Y.Z
+   ```
+   If the file has no existing link references, do not add them unasked.
 
-Format the header as: ## [X.Y.Z] - YYYY-MM-DD (ISO date format).
-
-Update the link references at the bottom of the file (if applicable).
-
-Reset the ## [Unreleased] section at the top.
-
-### Best Practices Checklist
-[ ] Are dates in YYYY-MM-DD format?
-[ ] Is the [Unreleased] section at the top?
-[ ] Are breaking changes clearly visible?
-[ ] Did I avoid listing individual file names—focusing on features instead?
-[ ] Did I avoid "noise" like "fixed typo" or "updated README" unless they are truly notable?
-[ ] Is the language user-focused rather than implementation-focused?
-
-### How to use this Skill
-1. **Initial Setup**: Tell Claude, "Initialize a changelog for this project following the Keep a Changelog standard."
-2. **Ongoing Work**: After completing a feature, say "Add 'User authentication via OAuth' to the changelog."
-3. **Releasing**: When you're ready to tag a version, say "Prepare a new release 1.2.0 for today."
+## Best Practices Checklist
+- [ ] Are dates in YYYY-MM-DD format?
+- [ ] Is the `[Unreleased]` section at the top?
+- [ ] Are breaking changes clearly visible?
+- [ ] Did I avoid listing individual file names—focusing on features instead?
+- [ ] Did I avoid "noise" like "fixed typo" or "updated README" unless truly notable?
+- [ ] Is the language user-focused rather than implementation-focused?
